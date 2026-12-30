@@ -46,6 +46,8 @@ python ink.py doctor
   清晰区分开发机 SSH 与批作业边界，附故障恢复步骤。
 - **同系列配套仓库** · [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)  
   三套算力技能共同组成三平台一句话训练与微调闭环。
+- **ASC 2.0 细胞最佳实践** · [生生 · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi) · [细胞封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/inkstone-compute)  
+  已收录进 `workspace-showcase` 16 细胞参考工作区，支持跨宿主薄入口、壳层 Hook 自愈与无损历史压缩。
 
 ## 许可协议
 
