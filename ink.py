@@ -140,7 +140,26 @@ def submit(name: str, rid: str, mid: str, seconds: str, cmd: str):
     raise RuntimeError("Check find before retrying")
 
 
-def main(op: str, *a: str):
+def main(op: str = "--help", *a: str):
+    if op in ("-h", "--help", "help"):
+        return {"commands": ["doctor", "auth", "info", "resources", "put", "get", "find", "submit", "status", "wait", "log", "stop"]}
+    if op == "doctor":
+        ak = bool(os.getenv("DISCOVERY_ACCESS_KEY", "").strip())
+        sk = bool(os.getenv("DISCOVERY_SECRET_KEY", "").strip())
+        if sys.platform == "win32" and (not ak or not sk):
+            import winreg
+            try:
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as h:
+                    ak = ak or bool(str(winreg.QueryValueEx(h, "DISCOVERY_ACCESS_KEY")[0]).strip())
+                    sk = sk or bool(str(winreg.QueryValueEx(h, "DISCOVERY_SECRET_KEY")[0]).strip())
+            except OSError:
+                pass
+        exe = resolve_cli()
+        sha = digest(exe)
+        expected = os.getenv("DISCOVERY_CTL_SHA256", DEFAULT_SHA256).strip().lower()
+        if os.getenv("DISCOVERY_CTL_SKIP_HASH") != "1" and sys.platform == "win32" and expected:
+            require(sha == expected, "discovery-ctl SHA-256 mismatch; verify binary or set DISCOVERY_CTL_SHA256")
+        return {"ok": ak and sk, "cli": str(exe), "sha256": sha, "akConfigured": ak, "skConfigured": sk}
     if op == "auth":
         return invoke(["login", "--auth-type", "aksk"], True)
     if op == "info":
@@ -191,7 +210,7 @@ def main(op: str, *a: str):
     if op in ("status", "stop", "log"):
         require(len(a) == 1 and a[0].isdigit(), "numeric task ID required")
         return call("training", op, "--id", a[0])
-    raise RuntimeError("auth info resources put get find submit status wait log stop")
+    raise RuntimeError("doctor auth info resources put get find submit status wait log stop")
 
 
 if __name__ == "__main__":
