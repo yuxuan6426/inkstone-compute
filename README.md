@@ -27,12 +27,14 @@
 
 ## 为什么要用它？你能直接获得的 4 个好处
 
-| 你正在被折磨的问题 | `inkstone-compute` 怎么解决 | 用了之后带来的实际好处 |
-| :--- | :--- | :--- |
-| **1. 开了交互开发机半夜忘关，白烧算力点** | 明确区分开发机 SSH 与批作业边界，默认走自动释放的批作业流水线 | **跑完自动释算力**：作业 `finished` 自动回收，绝不留空转实例 |
-| **2. `CPU-4C-16G` 容器因宿主机 192 核争抢卡成 300s/步** | 提交批作业自动前置 `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` | **速度稳定如飞**：实测 135K MiniGPT 240 步仅 `20.5 s`（验证困惑度下降最高 93.6%） |
-| **3. 客户端路径不统一、凭据容易误入仓库** | 自动通过 `DISCOVERY_CTL_PATH` / `PATH` 发现官方客户端并核对摘要；AK/SK 仅读环境变量 | **零密钥入仓、零闭源再分发**：`doctor` 只读探测，绝不触碰云端计费 |
-| **4. 产物拉回本地缺文件或被截断没人知道** | `verify.py` 逐文件核验回执与 SHA-256 指纹 | **实验产物可追溯、可复现**：直接无缝接入下游评估与论文出图 |
+- **1. 开了交互开发机半夜忘关，白烧算力点 → 跑完自动释算力**
+  明确区分开发机 SSH 与批作业边界，默认走自动释放的批作业流水线，作业 `finished` 自动回收，不留空转实例。
+- **2. `CPU-4C-16G` 容器因宿主机 192 核争抢卡成 300s/步 → 速度稳定如飞**
+  提交批作业自动前置 `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`，实测 135K MiniGPT 240 步仅 `20.5 s`（验证困惑度下降最高 93.6%）。
+- **3. 客户端路径不统一、凭据容易误入仓库 → 零密钥入仓、零闭源再分发**
+  自动通过 `DISCOVERY_CTL_PATH` / `PATH` 发现官方客户端并核对摘要；AK/SK 仅读环境变量，`doctor` 只读探测不触碰云端计费。
+- **4. 产物拉回本地缺文件或被截断没人知道 → 实验产物可追溯、可复现**
+  `verify.py` 逐文件核验回执与 SHA-256 指纹，直接无缝接入下游评估与论文出图。
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -79,12 +81,10 @@ python ink.py doctor
 
 ## 文档导航与生态联动
 
-| 路径 / 仓库 | 说明 |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | 技能触发规范、鉴权、云盘、开发机 SSH 与批作业边界手册 |
-| [ink.py](ink.py) · [verify.py](verify.py) · [train.py](train.py) | 跨平台批作业调度器、SHA-256 校验器与最小冒烟样例 |
-| **同系列三云算力仓库** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute) |
-| **ASC 2.0 细胞最佳实践** | [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` 封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/inkstone-compute) |
+- **[SKILL.md](SKILL.md)** · **[docs/index.md](docs/index.md)** — 技能触发规范、鉴权、云盘、开发机 SSH 与批作业边界手册
+- **[ink.py](ink.py)** · **[verify.py](verify.py)** · **[train.py](train.py)** — 跨平台批作业调度器、SHA-256 校验器与最小冒烟样例
+- **同系列三云算力仓库** — [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)
+- **ASC 2.0 细胞最佳实践** — [生生 · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` 封装快照](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/inkstone-compute)
 
 ## 开源协议
 

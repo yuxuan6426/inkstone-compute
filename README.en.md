@@ -27,12 +27,14 @@
 
 ## Why Use It? Four Concrete Benefits
 
-| The Pain You Hit Today | How `inkstone-compute` Solves It | What You Gain Immediately |
-| :--- | :--- | :--- |
-| **1. Dev boxes stay alive and burn credits** | Draws a crisp line between SSH dev boxes and batch jobs, defaulting to self-terminating batch queues | **Zero idle spend**: compute releases automatically as soon as training finishes |
-| **2. 192-core host contention stalls cgroups to 300s/step** | Prepends `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` on every batch submit | **Predictable speed**: 240 MiniGPT steps finish in `20.5 s` (val PPL down up to 93.6%) |
-| **3. Scattered client paths & leaked AK/SK keys** | Resolves `DISCOVERY_CTL_PATH` / `PATH` with digest checks; reads AK/SK solely from process/user env | **Zero secrets on disk**: `doctor` inspects read-only without launching billable jobs |
-| **4. Silent truncated downloads after jobs end** | `verify.py` validates every retrieved file against SHA-256 manifests | **Auditable artifacts**: weights and logs are immediately ready for downstream eval |
+- **1. Dev boxes stay alive and burn credits → Zero idle spend**
+  Draws a crisp line between SSH dev boxes and batch jobs, defaulting to self-terminating batch queues that release compute immediately upon completion.
+- **2. 192-core host contention stalls cgroups to 300s/step → Predictable speed**
+  Prepends `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` on every batch submit; 240 MiniGPT steps finish in `20.5 s` (val PPL down up to 93.6%).
+- **3. Scattered client paths & leaked AK/SK keys → Zero secrets on disk**
+  Resolves `DISCOVERY_CTL_PATH` / `PATH` with digest checks while reading AK/SK solely from process/user env; `doctor` inspects read-only without launching billable jobs.
+- **4. Silent truncated downloads after jobs end → Auditable artifacts**
+  `verify.py` validates every retrieved file against SHA-256 manifests so weights and logs are immediately ready for downstream evaluation.
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -77,12 +79,10 @@ python ink.py doctor
 
 ## Documentation & Ecosystem
 
-| Path / Repo | Scope |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [docs/index.md](docs/index.md) | Skill contract, auth, cloud disk, dev SSH vs. batch boundaries |
-| [ink.py](ink.py) · [verify.py](verify.py) · [train.py](train.py) | Portable batch wrapper, SHA-256 checker & minimal smoke fixture |
-| **Companion Suite** | [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute) |
-| **ASC 2.0 Cell Showcase** | [ShengSheng · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` Cell Snapshot](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/inkstone-compute) |
+- **[SKILL.md](SKILL.md)** · **[docs/index.md](docs/index.md)** — Skill contract, auth, cloud disk, dev SSH vs. batch boundaries
+- **[ink.py](ink.py)** · **[verify.py](verify.py)** · **[train.py](train.py)** — Portable batch wrapper, SHA-256 checker & minimal smoke fixture
+- **Companion Suite** — [wish-llm-train](https://github.com/yuxuan6426/wish-llm-train) · [modelscope-compute](https://github.com/yuxuan6426/modelscope-compute) · [moark-compute](https://github.com/yuxuan6426/moark-compute)
+- **ASC 2.0 Cell Showcase** — [ShengSheng · Eve of RSI (v2.2)](https://github.com/yuxuan6426/eve-of-rsi) · [`workspace-showcase` Cell Snapshot](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/inkstone-compute)
 
 ## License
 
