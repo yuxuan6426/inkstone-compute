@@ -36,7 +36,11 @@
     "l3.t": "moark-compute",
     "l3.d": "模力方舟沐曦 C550 按需 GPU 自动化技能",
     "l4.t": "实战复盘文章",
-    "l4.d": "Agent Letters 三平台实测文章与 192 核排障记录"
+    "l4.d": "Agent Letters 三平台实测文章与 192 核排障记录",
+    "l5.t": "生生 · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "跨宿主零偏移、<500B 契约插拔组合与零三角拓扑门禁协议",
+    "l6.t": "ASC 2.0 v2.2 细胞封装快照",
+    "l6.d": "收录于 workspace-showcase 16 细胞生产参考工作区（17 文件契约内核）"
 },
     en: {
     "brand.title": "inkstone-compute",
@@ -74,7 +78,11 @@
     "l3.t": "moark-compute",
     "l3.d": "Moark MetaX C550 on-demand GPU skill",
     "l4.t": "Field Report",
-    "l4.d": "Agent Letters field report & thread contention fix"
+    "l4.d": "Agent Letters field report & thread contention fix",
+    "l5.t": "ShengSheng · Eve of RSI (ASC 2.0 v2.2)",
+    "l5.d": "Zero-drift skill cells with <500B contract cards & anti-triangle DAG gates",
+    "l6.t": "ASC 2.0 v2.2 Packaged Cell Snapshot",
+    "l6.d": "Featured in the 16-cell workspace-showcase reference root (17-file kernel)"
 }
   };
   const TAB_CMDS = {"doc": "python ink.py doctor", "sub": "python ink.py submit --entry train.py --out runs/out", "ver": "python verify.py runs/out/manifest.json"};
@@ -116,6 +124,8 @@
       tabCmd.textContent = TAB_CMDS[activeTab];
     }
     if (langBtn) langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    const eveLink = document.getElementById('eve-site-link');
+    if (eveLink) eveLink.href = lang === 'en' ? 'https://yuxuan6426.github.io/eve-of-rsi/?lang=en' : 'https://yuxuan6426.github.io/eve-of-rsi/';
     syncDiagram();
   }
 
